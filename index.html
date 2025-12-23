@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oruspu Aylin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial Black', Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+        
+        .header-text {
+            font-size: 5rem;
+            color: #ff0000;
+            text-transform: uppercase;
+            margin: 30px 0;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+            animation: glow 2s ease-in-out infinite alternate;
+            padding: 10px;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 0, 0, 0.7), 0 0 20px rgba(255, 0, 0, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(255, 0, 0, 0.9), 0 0 30px rgba(255, 0, 0, 0.7), 0 0 40px rgba(255, 0, 0, 0.5);
+            }
+        }
+        
+        .monkey-container {
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .monkey-image {
+            width: 300px;
+            height: 300px;
+            background-color: #333;
+            border-radius: 20px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 5px solid #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+        
+        .middle-finger {
+            font-size: 10rem;
+            transform: rotate(10deg);
+            color: #fff;
+        }
+        
+        .monkey-label {
+            font-size: 2rem;
+            color: #ff9900;
+            margin-top: 10px;
+            text-shadow: 0 0 10px rgba(255, 153, 0, 0.7);
+        }
+        
+        .footer-text {
+            font-size: 4rem;
+            color: #00ccff;
+            margin: 30px 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(0, 204, 255, 0.7);
+            animation: footer-glow 3s ease-in-out infinite alternate;
+            padding: 10px;
+        }
+        
+        @keyframes footer-glow {
+            from {
+                text-shadow: 0 0 10px rgba(0, 204, 255, 0.7), 0 0 20px rgba(0, 204, 255, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(0, 204, 255, 0.9), 0 0 30px rgba(0, 204, 255, 0.7), 0 0 40px rgba(0, 204, 255, 0.5);
+            }
+        }
+        
+        .decoration {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.3;
+            z-index: -1;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-text {
+                font-size: 3rem;
+            }
+            
+            .footer-text {
+                font-size: 2.5rem;
+            }
+            
+            .monkey-image {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .middle-finger {
+                font-size: 8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-text {
+                font-size: 2.2rem;
+            }
+            
+            .footer-text {
+                font-size: 2rem;
+            }
+            
+            .monkey-image {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .middle-finger {
+                font-size: 6rem;
+            }
+            
+            .monkey-label {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dekoratif elementler -->
+    <div class="decoration" style="left: 10%; top: 5%;">🐒</div>
+    <div class="decoration" style="left: 20%; top: 15%;">🖕</div>
+    <div class="decoration" style="left: 80%; top: 10%;">🐵</div>
+    <div class="decoration" style="left: 90%; top: 20%;">🖕</div>
+    <div class="decoration" style="left: 5%; top: 40%;">😠</div>
+    <div class="decoration" style="left: 85%; top: 50%;">👑</div>
+    
+    <!-- Büyük yazı: Oruspu Aylin -->
+    <h1 class="header-text">Oruspu Aylin</h1>
+    
+    <!-- Orta parmak resmi olan maymun -->
+    <div class="monkey-container">
+        <div class="monkey-image">
+            <div class="middle-finger">🖕</div>
+        </div>
+        <div class="monkey-label">ORTA PARMAK MAYMUN</div>
+    </div>
+    
+    <!-- Büyük yazı: Emo Başkan -->
+    <div class="footer-text">Emo Başkan</div>
+    
+    <script>
+        // Hareketli arka plan elementleri için
+        document.addEventListener('DOMContentLoaded', function() {
+            const decorations = document.querySelectorAll('.decoration');
+            decorations.forEach((dec, index) => {
+                // Rastgele başlangıç pozisyonu
+                const randomLeft = Math.floor(Math.random() * 90);
+                dec.style.left = `${randomLeft}%`;
+                
+                // Rastgele animasyon süresi
+                const randomDuration = 10 + Math.random() * 20;
+                dec.style.animationDuration = `${randomDuration}s`;
+                
+                // Rastgele gecikme
+                const randomDelay = Math.random() * 5;
+                dec.style.animationDelay = `${randomDelay}s`;
+            });
+        });
+    </script>
+</body>
+</html>
